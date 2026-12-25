@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f6f1" />
+  <meta name="description" content="A little space to slow down. Explore tactile, soothing ASMR activities in Serenity." />
+  <title>Serenity — a little space to slow down</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Serenity home"><span class="brand-mark">✳</span><span>serenity<span class="brand-dot">.</span></span></a>
+      <div class="top-note"><span class="live-dot"></span><span id="ambient-label">A quiet afternoon</span></div>
+      <div class="top-actions">
+        <button class="icon-btn sound-toggle" id="sound-toggle" aria-label="Toggle sound" title="Sound on"><span id="sound-icon">♫</span></button>
+        <button class="profile-btn" id="progress-open" aria-label="Your progress"><span class="avatar">s</span><span class="profile-label">My space</span></button>
+      </div>
+    </header>
+
+    <section class="welcome-row">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR MOMENT OF CALM</p><h1>A little space to <em>slow down.</em></h1><p class="welcome-copy">No rush. No rules. Just you, and whatever feels good.</p></div>
+      <div class="session-chip"><span class="sun-icon">☼</span><span><small>YOUR SESSION</small><strong id="session-time">00:00</strong></span></div>
+    </section>
+
+    <section class="experience-grid">
+      <div class="scene-card">
+        <canvas id="world" aria-label="Interactive Serenity 3D relaxation scene. Touch and drag to play."></canvas>
+        <div class="scene-vignette"></div>
+        <div class="scene-topline"><div class="scene-name"><span class="scene-sparkle">✧</span><span id="scene-title">The sand studio</span></div><button class="scene-expand" id="fullscreen-btn" aria-label="Toggle full screen">⛶</button></div>
+        <div class="scene-hint" id="scene-hint"><span class="hint-hand">↗</span><span>Touch & move to shape the sand</span></div>
+        <div class="gesture-ripple" id="gesture-ripple"></div>
+        <div class="scene-footer"><div class="weather-pill"><span id="weather-icon">☀</span><span id="weather-text">Soft light · 22°</span></div><div class="scene-count"><span class="count-dot"></span><span id="interaction-count">A fresh canvas</span></div></div>
+      </div>
+
+      <aside class="activity-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PICK UP & PLAY</p><h2>Find your <em>flow</em></h2></div><button class="text-button" id="all-activities">All activities <span>↗</span></button></div>
+        <div class="activity-list" id="activity-list">
+          <button class="activity-item active" data-activity="sand"><span class="activity-icon sand-icon">◌</span><span class="activity-text"><strong>Kinetic sand</strong><small>Shape, rake & let go</small></span><span class="activity-arrow">↗</span></button>
+          <button class="activity-item" data-activity="slime"><span class="activity-icon slime-icon">◉</span><span class="activity-text"><strong>Cloud slime</strong><small>Stretch, press & pop</small></span><span class="activity-arrow">↗</span></button>
+          <button class="activity-item" data-activity="water"><span class="activity-icon water-icon">◒</span><span class="activity-text"><strong>Still waters</strong><small>Pour & make ripples</small></span><span class="activity-arrow">↗</span></button>
+          <button class="activity-item" data-activity="cut"><span class="activity-icon cut-icon">✂</span><span class="activity-text"><strong>Soft slices</strong><small>Slice through the softest</small></span><span class="activity-arrow">↗</span></button>
+          <button class="activity-item" data-activity="clean"><span class="activity-icon clean-icon">✧</span><span class="activity-text"><strong>Little clean-up</strong><small>Brush away the day</small></span><span class="activity-arrow">↗</span></button>
+          <button class="activity-item" data-activity="nature"><span class="activity-icon nature-icon">❋</span><span class="activity-text"><strong>Rainy garden</strong><small>Listen to the leaves</small></span><span class="activity-arrow">↗</span></button>
+        </div>
+        <div class="panel-bottom"><span class="headphone-icon">◖</span><span>Best enjoyed with <strong>headphones</strong></span><span class="panel-bottom-sparkle">✦</span></div>
+      </aside>
+    </section>
+
+    <section class="lower-row">
+      <div class="toolbox"><div class="toolbox-label"><span class="eyebrow">YOUR LITTLE TOOLKIT</span><span class="tool-caption" id="tool-caption">Choose how you’d like to play</span></div><div class="tool-buttons" id="tool-buttons"></div></div>
+      <div class="quick-card"><span class="quick-icon">☾</span><div><small>MAKE IT YOURS</small><strong id="mode-label">Free relaxation</strong></div><button id="mode-toggle" aria-label="Change play mode">⇄</button></div>
+    </section>
+
+    <footer class="page-footer"><span>Made for slower moments <span class="footer-heart">♡</span></span><span><button id="settings-open">Sound & settings</button><i></i><button id="environments-open">Change scene</button></span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><p class="eyebrow" id="modal-kicker">A GENTLER SOUND</p><h2 id="modal-title">Sound & settings</h2><div class="modal-content" id="modal-content"></div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
